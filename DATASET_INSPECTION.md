@@ -1,0 +1,1 @@
+TestCase2 contains BG_00.png (real photograph), FG_00.png (CAD rendering), Mask_00_00.bmp (per-part stencil mask), and 0000.json (part-to-stencil mapping). The JSON lists 32 parts. The supplied mask contains pixel labels for only 22 of those stencil values. A missing mask label is a data/mask consistency issue, not proof that the corresponding physical component is absent.
