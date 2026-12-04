@@ -2,6 +2,17 @@
 
 Python/OpenCV + Streamlit prototype for comparing a physical assembly photograph with a CAD rendering and per-part stencil mask.
 
+## Visual results
+
+### Physical assembly — sample fastener inspection
+![Annotated comparison of the real assembly and detected front fasteners](docs/images/front_fastener_comparison.jpg)
+
+### CAD part mask — colorized
+![Colorized CAD part mask](docs/images/cad_mask_colorized.jpg)
+
+### CAD part mask — stencil visualization
+![CAD stencil labels visualization](docs/images/cad_mask_stencil_visualization.jpg)
+
 ## TestCase2 files
 - `BG_00.png`: physical assembly photograph
 - `FG_00.png`: CAD rendering
