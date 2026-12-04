@@ -1,20 +1,40 @@
-# CAD vs Real Image Comparison
+# CAD vs Real Image Comparison — VizExperts AI Developer Intern
 
-Python/OpenCV + Streamlit prototype for the VizExperts AI Developer Intern assignment.
+Python/OpenCV + Streamlit prototype for comparing a physical assembly photograph with a CAD rendering and per-part stencil mask.
 
-## Dataset inputs
-- `BG_00.png`: physical photograph
+## TestCase2 files
+- `BG_00.png`: physical assembly photograph
 - `FG_00.png`: CAD rendering
 - `Mask_00_00.bmp`: per-part stencil mask
 - `0000.json`: part names and stencil values
 
+All images are 2902 × 2176. The JSON lists 32 parts; 22 stencil values have pixels in the mask and 10 have no pixels. A missing mask label is a mask/data consistency issue, **not proof that a physical part is absent**.
+
+## Demonstrated result
+The annotated sample checks four front M8 fastener locations:
+- Upper-left and upper-right: absent (recessed holes; no fastener heads visible).
+- Lower-left and lower-right: present (metallic fastener heads visible).
+
+The app uses a simple local-texture heuristic for these four positions only. It is not a trained or industrially validated detector. Other parts remain unclassified and require review or a dedicated detector.
+
 ## Run locally
 ```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app/main.py
 ```
+Upload the four TestCase2 files in the sidebar.
 
-The supplied BMP stores stencil values in the red channel (OpenCV BGR index 2). The TestCase2 sample uses a manually estimated four-corner calibration if feature registration fails. Review overlays before interpreting results; this is a prototype, not a validated industrial inspection system. Ten of the 32 JSON stencil values have no pixels in the supplied mask. See `outputs/mask_label_audit.csv` and `architecture/problem_statement_2.md`.
+## Outputs
+- `outputs/mask_label_audit.csv`: JSON-to-mask mapping audit
+- `outputs/front_fastener_sample_results.csv`: four reviewed fastener sample results
+- `outputs/screenshots/testcase2_front_fastener_status.png`: annotated real photograph
+- `architecture/problem_statement_2.md`: high-level location/dimension inspection architecture
 
-## Sample observation
-In the supplied photograph, the two upper front fastener positions appear as open holes, while the two lower front positions have visible fasteners. This is a visual observation for this view, not a trained automated classification.
+## Limitations
+1. The current feature matcher did not produce enough reliable inliers. The supplied pair requires calibrated/manual registration before general component projection.
+2. Texture-based presence scoring is sample-specific; lighting, camera, material, and viewpoint changes require calibration and validation.
+3. One uncalibrated 2D photo cannot reliably establish true 3D dimensions. Use calibrated cameras and scale/depth information or multiple views.
+4. Full 32-part automatic classification is not yet validated. Report uncertain cases as REVIEW, not absent.
